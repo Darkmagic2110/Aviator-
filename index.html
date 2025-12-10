@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aviator Signal Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff5f5, #ffebee);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 40px 15px;
+    margin: 0;
+  }
+
+  h1 {
+    color: #b71c1c;
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  button {
+    padding: 12px 28px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    background: #d32f2f;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(211, 47, 47, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(211, 47, 47, 0.6);
+  }
+
+  #signals {
+    margin-top: 30px;
+    width: 90%;
+    max-width: 400px;
+  }
+
+  .signal-card {
+    background: #fff;
+    border-left: 6px solid #d32f2f;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: fadeIn 0.3s ease-in;
+  }
+
+  .signal-card h2 {
+    color: #b71c1c;
+    font-size: 22px;
+    margin: 0;
+  }
+
+  .signal-card p {
+    margin: 5px 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #212121;
+  }
+
+  .signal-card span {
+    color: #d32f2f;
+    font-weight: 700;
+    font-size: 22px;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<h1>AVIATOR SIGNAL</h1>
+<button onclick="generateSignal()">GET SIGNAL</button>
+
+<div id="signals"></div>
+
+<script>
+function generateSignal() {
+  const now = new Date();
+  const interval = Math.floor(Math.random() * 2) + 3; // random 3 or 4 minutes
+  const predictionTime = new Date(now.getTime() + interval * 60000);
+  
+  const hours = predictionTime.getHours().toString().padStart(2, '0');
+  const minutes = predictionTime.getMinutes().toString().padStart(2, '0');
+  const formattedTime = `${hours}:${minutes}`;
+  
+  const coefficient = "4X 7X CASHOUT ✅🔥";
+  
+  // Create new card element
+  const card = document.createElement('div');
+  card.className = 'signal-card';
+  card.innerHTML = `
+    <h2>BET ON AVIATOR</h2>
+    <p>${formattedTime}</p>
+    <span>${coefficient}</span>
+  `;
+  
+  document.getElementById('signals').prepend(card);
+}
+</script>
+
+</body>
+</html>
